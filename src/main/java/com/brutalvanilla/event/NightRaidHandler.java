@@ -1,6 +1,8 @@
 package com.brutalvanilla.event;
 
 import com.brutalvanilla.BrutalVanilla;
+import com.brutalvanilla.entity.BrutalEntities;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -9,6 +11,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.monster.Zombie;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.levelgen.Heightmap;
+
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 import net.minecraftforge.fml.common.Mod;
@@ -58,6 +61,7 @@ public class NightRaidHandler {
         ServerLevel level,
         ServerPlayer player
     ) {
+
         int count = 3 + RANDOM.nextInt(3);
 
         if (level.getDifficulty() == Difficulty.HARD) {
@@ -80,7 +84,13 @@ public class NightRaidHandler {
             if (!level.getBlockState(pos.below()).blocksMotion()) continue;
             if (!level.getWorldBorder().isWithinBounds(pos)) continue;
 
-            Zombie zombie = EntityType.ZOMBIE.create(level);
+            Zombie zombie;
+
+            if (RANDOM.nextInt(100) < 20) {
+                zombie = BrutalEntities.BRUTAL_ZOMBIE.get().create(level);
+            } else {
+                zombie = EntityType.ZOMBIE.create(level);
+            }
 
             if (zombie == null) continue;
 
