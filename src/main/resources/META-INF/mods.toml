@@ -1,0 +1,26 @@
+modLoader="javafml"
+loaderVersion="[47,)"
+license="MIT"
+
+[[mods]]
+modId="brutalvanilla"
+version="1.0.0"
+displayName="Brutal Vanilla"
+description='''
+A hardcore survival expansion for Minecraft 1.20.1.
+Dangerous nights, smarter enemies and new bosses.
+'''
+
+[[dependencies.brutalvanilla]]
+modId="forge"
+mandatory=true
+versionRange="[47,)"
+ordering="NONE"
+side="BOTH"
+
+[[dependencies.brutalvanilla]]
+modId="minecraft"
+mandatory=true
+versionRange="[1.20.1,1.20.2)"
+ordering="NONE"
+side="BOTH"
